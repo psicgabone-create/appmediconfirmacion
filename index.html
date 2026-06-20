@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Medicamento</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background: linear-gradient(135deg,#E3F2FD,#BBDEFB);
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+    border-radius:20px;
+    border:none;
+    background:white;
+}
+
+.form-control{
+    border-radius:12px;
+    border:2px solid #B3E5FC;
+}
+
+.form-control:focus{
+    border-color:#29B6F6;
+    box-shadow:0 0 8px rgba(41,182,246,.5);
+}
+
+.btn-success{
+    background:#00ACC1;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.btn-success:hover{
+    background:#00838F;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">
+            💊 Registrar Medicamento
+        </h2>
+
+        <input
+            type="text"
+            id="medicamento"
+            class="form-control mb-3"
+            placeholder="Nombre del medicamento">
+
+        <input
+            type="text"
+            id="dosis"
+            class="form-control mb-3"
+            placeholder="Dosis">
+
+        <input
+            type="time"
+            id="hora"
+            class="form-control mb-3">
+
+        <input
+            type="tel"
+            id="telefonoEmergencia"
+            class="form-control mb-3"
+            placeholder="Número de WhatsApp (Ej. 5512345678)">
+
+        <input
+            type="file"
+            id="imagenMedicamento"
+            class="form-control mb-3"
+            accept="image/*,image/gif">
+
+        <button
+            type="button"
+            class="btn btn-success"
+            onclick="guardarMedicamento()">
+
+            Guardar Medicamento
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function guardarMedicamento(){
+
+    let nombre =
+    document.getElementById("medicamento").value.trim();
+
+    let dosis =
+    document.getElementById("dosis").value.trim();
+
+    let hora =
+    document.getElementById("hora").value;
+
+    let telefono =
+    document.getElementById("telefonoEmergencia").value.trim();
+
+    let archivo =
+    document.getElementById("imagenMedicamento").files[0];
+
+    if(
+        nombre === "" ||
+        dosis === "" ||
+        hora === "" ||
+        telefono === ""
+    ){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    let guardar = function(imagen){
+
+        let medicamento = {
+
+            nombre: nombre,
+            dosis: dosis,
+            hora: hora,
+            telefono: telefono,
+            imagen: imagen
+
+        };
+
+        console.log(medicamento);
+
+        localStorage.setItem(
+            "medicamentoActual",
+            JSON.stringify(medicamento)
+        );
+
+        alert("✅ Medicamento guardado correctamente");
+
+        window.location.href = "recordatorio.html";
+    };
+
+    if(archivo){
+
+        let lector = new FileReader();
+
+        lector.onload = function(e){
+
+            guardar(e.target.result);
+
+        };
+
+        lector.readAsDataURL(archivo);
+
+    }else{
+
+        guardar(
+            "https://cdn-icons-png.flaticon.com/512/2966/2966486.png"
+        );
+
+    }
+}
+
+</script>
+
+</body>
+</html>
+
